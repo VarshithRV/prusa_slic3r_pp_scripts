@@ -1,18 +1,27 @@
 #!/bin/python3
 
 # nozzle_diameter in mm, default 1
-n_d  = 2
+n_d  = 0.813
 # extrusion rate in mm/s, default 5 (300mm/min)
-e_r = 5
+e_r = 1
 # layer height as percent of n_d 
-l_h_p = 100
+l_h_p = 85
 # travel height in mm
 t_h = 110
 # travel rate in mm/s default 1000mm/min = 16.7mm/s
 t_r = 100
 # line size
-l_l = 10
-
+l_l = 45
+# horizontal line gap size
+hgap = 5 
+# vertical line gap size
+vgap = 5
+# columns 
+c = 30
+# rows
+r = 2
+# wait duration in seconds
+wait = 60
 
 calibration_gcode = ""
 l_h = n_d *(l_h_p/100) 
@@ -51,13 +60,14 @@ def draw_line(x,y,z):
     + stop_extrusion
     return cmd1+cmd2
 
-x_1 = 147
-y_1 = 55
+x_1 = 160
+y_1 = 32.5
 
 calibration_gcode = starting_code 
-for i in range(0,10):
-    calibration_gcode+= draw_line(147-(i*10),y_1,l_h) + "\n"
-    calibration_gcode+= "G4 P5; Dwell for 5s in between\n"
+for j in range(0,r):
+    for i in range(0,c):
+        calibration_gcode+= draw_line(x_1-(i*hgap),y_1+(j*(l_l + vgap)),l_h) + "\n"
+        calibration_gcode+= f"G4 P{wait}; Dwell for 5s in between\n"
 calibration_gcode+= end_code
 
 with open("flow_calibration.nc","w",encoding="UTF-8") as gcode:
