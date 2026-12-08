@@ -1,0 +1,24 @@
+
+# nozzle_diameter in mm, default 1
+n_d: 0.813
+
+# extrusion rate in mm/s, default 5 (300mm/min)
+e_r : 1
+# layer height as percent of n_d 
+l_h_p : 85
+# travel height in mm
+t_h : 110
+# travel rate in mm/s default 1000mm/min : 16.7mm/s
+t_r : 100
+# line size
+l_l : 45
+# horizontal line gap size
+hgap : 5 
+# vertical line gap size
+vgap : 5
+# columns 
+c : 3
+# rows
+r : 1
+# wait duration in seconds
+wait : 60

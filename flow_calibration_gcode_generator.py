@@ -1,27 +1,34 @@
 #!/bin/python3
+import yaml
+import sys
+
+config = {}
+
+with open(sys.argv[1]) as file:
+    config = yaml.safe_load(file)
 
 # nozzle_diameter in mm, default 1
-n_d  = 0.813
+n_d  = config['n_d']
 # extrusion rate in mm/s, default 5 (300mm/min)
-e_r = 1
+e_r = config['e_r']
 # layer height as percent of n_d 
-l_h_p = 85
+l_h_p = config['l_h_p']
 # travel height in mm
-t_h = 110
+t_h = config['t_h']
 # travel rate in mm/s default 1000mm/min = 16.7mm/s
-t_r = 100
+t_r = config['t_r']
 # line size
-l_l = 45
+l_l = config['l_l']
 # horizontal line gap size
-hgap = 5 
+hgap = config['hgap']
 # vertical line gap size
-vgap = 5
+vgap = config['vgap']
 # columns 
-c = 30
+c = config['c']
 # rows
-r = 2
+r = config['r']
 # wait duration in seconds
-wait = 60
+wait = config['wait']
 
 calibration_gcode = ""
 l_h = n_d *(l_h_p/100) 
