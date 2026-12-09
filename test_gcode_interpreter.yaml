@@ -3,7 +3,7 @@
 n_d: 0.813
 
 # extrusion rate in mm/s, default 5 (300mm/min)
-e_r : 1
+e_r : 20
 # layer height as percent of n_d 
 l_h_p : 85
 # travel height in mm
@@ -21,4 +21,4 @@ c : 3
 # rows
 r : 1
 # wait duration in seconds
-wait : 60
+wait : 1
